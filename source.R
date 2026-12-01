@@ -88,7 +88,7 @@ truth_counts <- function(data_later, scale = c("weekly", "daily"), max_delay) {
   }
   d |>
     mutate(delay = as.integer(rep - ref) %/% step) |>
-    filter(delay >= 0, delay <= max_delay) |>
+    filter(delay >= 0) |>
     count(dt_event = ref, name = "truth")
 }
 
